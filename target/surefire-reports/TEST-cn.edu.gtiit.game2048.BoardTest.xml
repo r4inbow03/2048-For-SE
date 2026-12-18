@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="cn.edu.gtiit.game2048.BoardTest" time="0.202" tests="14" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/jinshangda/Desktop/GT/Y6S1/software engineering/2048/gtiit-se-seminar-testing/target/test-classes:/Users/jinshangda/Desktop/GT/Y6S1/software engineering/2048/gtiit-se-seminar-testing/target/classes:/Users/jinshangda/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.0/junit-jupiter-5.10.0.jar:/Users/jinshangda/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar:/Users/jinshangda/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/jinshangda/.m2/repository/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar:/Users/jinshangda/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.0/junit-jupiter-params-5.10.0.jar:/Users/jinshangda/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar:/Users/jinshangda/.m2/repository/org/junit/platform/junit-platform-launcher/1.10.0/junit-platform-launcher-1.10.0.jar:/Users/jinshangda/.m2/repository/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar:/Users/jinshangda/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/jinshangda/.m2/repository/org/assertj/assertj-core/3.24.2/assertj-core-3.24.2.jar:/Users/jinshangda/.m2/repository/net/bytebuddy/byte-buddy/1.12.21/byte-buddy-1.12.21.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CN"/>
+    <property name="sun.boot.library.path" value="/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/jinshangda/Desktop/GT/Y6S1/software engineering/2048/gtiit-se-seminar-testing/target/surefire/surefirebooter-20261218171029196_3.jar /Users/jinshangda/Desktop/GT/Y6S1/software engineering/2048/gtiit-se-seminar-testing/target/surefire 2026-12-18T17-10-29_046-jvmRun1 surefire-20261218171029196_1tmp surefire_0-20261218171029196_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/jinshangda/Desktop/GT/Y6S1/software engineering/2048/gtiit-se-seminar-testing/target/test-classes:/Users/jinshangda/Desktop/GT/Y6S1/software engineering/2048/gtiit-se-seminar-testing/target/classes:/Users/jinshangda/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.0/junit-jupiter-5.10.0.jar:/Users/jinshangda/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar:/Users/jinshangda/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/jinshangda/.m2/repository/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar:/Users/jinshangda/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.0/junit-jupiter-params-5.10.0.jar:/Users/jinshangda/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar:/Users/jinshangda/.m2/repository/org/junit/platform/junit-platform-launcher/1.10.0/junit-platform-launcher-1.10.0.jar:/Users/jinshangda/.m2/repository/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar:/Users/jinshangda/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/jinshangda/.m2/repository/org/assertj/assertj-core/3.24.2/assertj-core-3.24.2.jar:/Users/jinshangda/.m2/repository/net/bytebuddy/byte-buddy/1.12.21/byte-buddy-1.12.21.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/jinshangda"/>
+    <property name="user.language" value="zh"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2023-09-19"/>
+    <property name="java.home" value="/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/jinshangda/Desktop/GT/Y6S1/software engineering/2048/gtiit-se-seminar-testing"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="apple.awt.application.name" value="ForkedBooter"/>
+    <property name="surefire.real.class.path" value="/Users/jinshangda/Desktop/GT/Y6S1/software engineering/2048/gtiit-se-seminar-testing/target/surefire/surefirebooter-20261218171029196_3.jar"/>
+    <property name="user.script" value="Hans"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21+35-LTS"/>
+    <property name="user.name" value="jinshangda"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="26.5.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-21+35"/>
+    <property name="localRepository" value="/Users/jinshangda/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/wn/l56k2yx945l34544r9qf8bhh0000gn/T/"/>
+    <property name="java.version" value="21"/>
+    <property name="user.dir" value="/Users/jinshangda/Desktop/GT/Y6S1/software engineering/2048/gtiit-se-seminar-testing"/>
+    <property name="os.arch" value="x86_64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/Users/jinshangda/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="21+35-LTS"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="testEmptyPositions" classname="cn.edu.gtiit.game2048.BoardTest" time="0.07"/>
+  <testcase name="testMoveDirection" classname="cn.edu.gtiit.game2048.BoardTest" time="0.008"/>
+  <testcase name="moveLeftMergesTwoEqualTiles" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
+  <testcase name="testInvalidCell" classname="cn.edu.gtiit.game2048.BoardTest" time="0.004"/>
+  <testcase name="testCopyConstructor" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
+  <testcase name="testToString" classname="cn.edu.gtiit.game2048.BoardTest" time="0.029"/>
+  <testcase name="ofCreatesTheGivenBoard" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
+  <testcase name="testMoveDown" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
+  <testcase name="testInvalidBoardSize" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
+  <testcase name="testLosingBoard" classname="cn.edu.gtiit.game2048.BoardTest" time="0.003"/>
+  <testcase name="testMaxValueAndWinning" classname="cn.edu.gtiit.game2048.BoardTest" time="0.003"/>
+  <testcase name="testMoveUp" classname="cn.edu.gtiit.game2048.BoardTest" time="0.002"/>
+  <testcase name="testMoveRight" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
+  <testcase name="testAddRandomTile" classname="cn.edu.gtiit.game2048.BoardTest" time="0.001"/>
+</testsuite>

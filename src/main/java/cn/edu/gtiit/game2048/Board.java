@@ -99,7 +99,7 @@ public final class Board {
      * @throws NullPointerException     if {@code random} is {@code null}
      */
     public Board(int size, Random random) {
-        if (size < 0) {
+        if (size <= 0) {
             throw new IllegalArgumentException("Board size must be positive: " + size);
         }
         this.size = size;
@@ -124,10 +124,16 @@ public final class Board {
      * @throws NullPointerException if {@code other} is {@code null}
      */
     public Board(Board other) {
+        Objects.requireNonNull(other, "other cannot be null");
+
         this.size = other.size;
         this.random = other.random;
         this.score = other.score;
         this.grid = other.grid.clone();
+
+        for (int r = 0; r < size; r++) {
+            this.grid[r] = other.grid[r].clone();
+        }
     }
 
     /**
@@ -254,8 +260,17 @@ public final class Board {
      * @return a new set with the position of every empty cell (empty if the board is full)
      */
     public Set<Position> getEmptyPositions() {
-        // TODO (Phase 1): implement this method as specified above.
-        throw new UnsupportedOperationException("TODO: Board.getEmptyPositions");
+        Set<Position> positions = new HashSet<>();
+
+        for (int r = 0; r < size; r++) {
+            for (int c = 0; c < size; c++) {
+                if (grid[r][c].isEmpty()) {
+                    positions.add(new Position(r, c));
+                }
+            }
+        }
+
+        return positions;
     }
 
     /**
@@ -264,8 +279,15 @@ public final class Board {
      * @return {@code true} if some cell is empty
      */
     public boolean hasEmptyCells() {
-        // TODO (Phase 1): implement this method as specified above.
-        throw new UnsupportedOperationException("TODO: Board.hasEmptyCells");
+        for (int r = 0; r < size; r++) {
+            for (int c = 0; c < size; c++) {
+                if (grid[r][c].isEmpty()) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -274,8 +296,7 @@ public final class Board {
      * @return {@code true} if no cell is empty
      */
     public boolean isFull() {
-        // TODO (Phase 1): implement this method as specified above.
-        throw new UnsupportedOperationException("TODO: Board.isFull");
+        return !hasEmptyCells();
     }
 
     /**
@@ -284,8 +305,15 @@ public final class Board {
      * @return the largest cell value, or 0 if every cell is empty
      */
     public int getMaxValue() {
-        // TODO (Phase 1): implement this method as specified above.
-        throw new UnsupportedOperationException("TODO: Board.getMaxValue");
+        int max = 0;
+
+        for (int r = 0; r < size; r++) {
+            for (int c = 0; c < size; c++) {
+                max = Math.max(max, grid[r][c].getValue());
+            }
+        }
+
+        return max;
     }
 
     /**
@@ -295,8 +323,7 @@ public final class Board {
      *         {@link #WINNING_VALUE}
      */
     public boolean isWinningBoard() {
-        // TODO (Phase 1): implement this method as specified above.
-        throw new UnsupportedOperationException("TODO: Board.isWinningBoard");
+        return getMaxValue() >= WINNING_VALUE;
     }
 
     /**
@@ -333,8 +360,14 @@ public final class Board {
      * @throws NullPointerException if {@code direction} is {@code null}
      */
     public boolean move(Direction direction) {
-        // TODO (Phase 1): implement this method as specified above.
-        throw new UnsupportedOperationException("TODO: Board.move");
+        Objects.requireNonNull(direction, "direction cannot be null");
+
+        return switch (direction) {
+            case UP -> moveUp();
+            case DOWN -> moveDown();
+            case LEFT -> moveLeft();
+            case RIGHT -> moveRight();
+        };
     }
 
     // ======================= MOVES =======================
@@ -412,7 +445,7 @@ public final class Board {
                 if (i + 1 < tiles.size() && tiles.get(i).canMergeWith(tiles.get(i + 1))) {
                     Cell mergedCell = tiles.get(i).mergeWith(tiles.get(i + 1));
                     merged.add(mergedCell);
-                    score += tiles.get(i).getValue();
+                    score += mergedCell.getValue();
                     i += 2;
                 } else {
                     merged.add(tiles.get(i));
@@ -480,7 +513,7 @@ public final class Board {
         for (int col = 0; col < size; col++) {
             // Collect the column, from bottom to top
             List<Cell> line = new ArrayList<>();
-            for (int row = 0; row < size; row++) {
+            for (int row = size - 1; row >= 0; row--) {
                 line.add(grid[row][col]);
             }
             // Remove the empty cells

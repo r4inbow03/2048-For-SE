@@ -36,7 +36,7 @@ public final class Cell {
         if (value < 0) {
             throw new IllegalArgumentException("Cell value cannot be negative: " + value);
         }
-        if (value > 0 && value % 2 != 0) {
+        if (value > 0 && (value & (value - 1)) != 0) {
             throw new IllegalArgumentException("Cell value must be a power of two >= 2: " + value);
         }
         this.value = value;
@@ -69,8 +69,11 @@ public final class Cell {
      * @throws NullPointerException if {@code other} is {@code null}
      */
     public boolean canMergeWith(Cell other) {
-        // TODO (Phase 1): implement this method as specified above.
-        throw new UnsupportedOperationException("TODO: Cell.canMergeWith");
+        Objects.requireNonNull(other, "other cannot be null");
+
+        return !this.isEmpty()
+            && !other.isEmpty()
+            && this.value == other.value;
     }
 
     /**
@@ -84,8 +87,17 @@ public final class Cell {
      *                                  or if the merged value does not fit in an {@code int}
      */
     public Cell mergeWith(Cell other) {
-        // TODO (Phase 1): implement this method as specified above.
-        throw new UnsupportedOperationException("TODO: Cell.mergeWith");
+        Objects.requireNonNull(other, "other cannot be null");
+
+        if (!canMergeWith(other)) {
+            throw new IllegalArgumentException("Cells cannot be merged");
+        }
+
+        if (value > Integer.MAX_VALUE / 2) {
+            throw new IllegalArgumentException("Merged value exceeds the maximum integer value");
+        }
+
+        return new Cell(value * 2);
     }
 
     /**
